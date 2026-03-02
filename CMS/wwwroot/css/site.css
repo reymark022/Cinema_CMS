@@ -1,0 +1,110 @@
+/* Disable text selection and hide the text cursor across the entire site */
+body {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Standard syntax */
+    cursor: default; /* Force the arrow cursor everywhere */
+}
+
+/* Optional: Allow selection only in input boxes so users can still type if needed */
+input, textarea {
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    cursor: text;
+}
+
+/* Prevent right-clicking (optional, but helps stop "Inspect Element") */
+html {
+    -webkit-touch-callout: none;
+}
+
+/* 1. Hide the play button by default */
+.hover-play {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Darkens the image on hover */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+/* 2. Show the play button when the card is hovered */
+.poster-card:hover .hover-play {
+    opacity: 1;
+}
+
+/* 3. Make the play button pulse slightly on hover */
+.hover-play .btn:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+
+
+
+/* 1. Smooth transitions for everything */
+body, .card, .navbar, footer {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* 2. Custom Dark Mode Colors (Optional) */
+[data-bs-theme='dark'] body {
+    background-color: #121212; /* Deep black-gray */
+    color: #e0e0e0;
+}
+
+/* 3. Improve Card appearance in Dark Mode */
+[data-bs-theme='dark'] .card {
+    background-color: #1e1e1e;
+    border-color: #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+/* 4. Fix for the search bar transparency on the banner */
+.search-container input::placeholder {
+    color: rgba(255,255,255,0.7) !important;
+}
+
+/* 5. Hover effect for posters */
+.poster-card:hover {
+    transform: translateY(-8px);
+    transition: transform 0.3s ease;
+}
+
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.seat-box:hover:not(.bg-danger) {
+    background-color: #0d6efd !important;
+    color: white !important;
+    transform: scale(1.1);
+    transition: 0.2s;
+}

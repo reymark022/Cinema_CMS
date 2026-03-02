@@ -1,0 +1,33 @@
+﻿@model CMS.Models.Cinema
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">Register New Branch</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Branch Name</label>
+                            <input asp-for="Name" class="form-control rounded-pill" placeholder="e.g. Cinema One" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Location</label>
+                            <input asp-for="Location" class="form-control rounded-pill" placeholder="e.g. 5th Floor, Grand Mall" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Contact Details</label>
+                            <input asp-for="ContactDetails" class="form-control rounded-pill" placeholder="e.g. +63 912 345 6789" />
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary rounded-pill py-2">Save Branch</button>
+                            <a asp-action="Index" class="btn btn-light rounded-pill">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

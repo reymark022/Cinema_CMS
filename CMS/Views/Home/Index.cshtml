@@ -1,0 +1,77 @@
+﻿@model IEnumerable<CMS.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movie Library Dashboard";
+}
+
+<div class="container" style="margin-top: 100px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 bg-light p-4 rounded shadow-sm border">
+        <div>
+            <h2 class="text-primary fw-bold mb-0">🎬 Movie Library </h2>
+            <p class="text-muted mb-0">Manage your films, posters, and release statuses.</p>
+        </div>
+        <a asp-controller="Home" asp-action="AddMovie" class="btn btn-success btn-lg shadow">
+            <i class="bi bi-plus-lg"></i> Add New Movie
+        </a>
+    </div>
+
+    <div class="row">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <h3 class="text-muted">Your library is empty.</h3>
+                <p>Click the green button above to add your first movie!</p>
+            </div>
+        }
+
+        @foreach (var movie in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 bg-light">
+                    <img src="@movie.PosterUrl" class="card-img-top" alt="@movie.Title Poster"
+                         style="height: 400px; object-fit: cover; border-bottom: 1px solid var(--bs-border-color);">
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold">@movie.Title</h5>
+                            <span class="badge bg-dark border border-secondary text-light">@movie.AgeRating</span>
+                        </div>
+
+                        <div class="mb-2">
+                            <span class="badge bg-primary shadow-sm">@movie.Genre</span>
+                            <span class="badge @(movie.ReleaseStatus == "Now Showing" ? "bg-success" : (movie.ReleaseStatus == "Coming Soon" ? "bg-warning text-dark" : "bg-secondary"))">
+                                @movie.ReleaseStatus
+                            </span>
+                        </div>
+
+                        <p class="card-text text-muted small" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            @movie.Synopsis
+                        </p>
+
+                        <div class="text-muted small mt-2">
+                            @{
+                                int hours = movie.Runtime / 60;
+                                int minutes = movie.Runtime % 60;
+                            }
+                            <strong>Runtime:</strong> @(hours)h @(minutes)m | <strong>Lang:</strong> @movie.Language
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-light border-top-0 d-flex gap-2 pb-3">
+                        <a asp-controller="Home" asp-action="EditMovie" asp-route-id="@movie.Id"
+                           class="btn btn-outline-primary flex-grow-1 fw-bold">
+                            <i class="bi bi-pencil-square"></i> Edit
+                        </a>
+
+                        <a asp-controller="Home" asp-action="ArchiveMovie" asp-route-id="@movie.Id"
+                           class="btn btn-outline-danger flex-grow-1 fw-bold"
+                           onclick="return confirm('Are you sure you want to archive \'@movie.Title\'?')">
+                            <i class="bi bi-archive"></i> Archive
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,62 @@
+﻿@model CMS.Models.Hall
+@{
+    var blockedSeats = ViewBag.BlockedSeats as List<CMS.Models.BlockedSeat> ?? new List<CMS.Models.BlockedSeat>();
+}
+
+<div class="container mt-5 pt-5">
+    <div class="mb-4 text-white">
+        <h2 class="fw-bold mb-0">@Model.Cinema?.Name</h2>
+        <h4 class="text-info opacity-75">@Model.Name</h4>
+        <hr class="border-secondary w-25" />
+    </div>
+
+    <div class="card shadow-lg p-5 mb-5" style="background-color: #111; border: 1px solid #333; border-radius: 20px;">
+        <div class="text-center mb-5">
+            <div style="height: 4px; background: linear-gradient(to right, transparent, #0dcaf0, transparent); width: 50%; margin: 0 auto; border-radius: 2px;"></div>
+            <small class="text-uppercase tracking-widest text-muted mt-2 d-block small">SCREEN</small>
+        </div>
+
+        <div class="d-flex flex-column align-items-center">
+            @for (int r = 0; r < Model.TotalRows; r++)
+            {
+                char rowChar = (char)('A' + r);
+                string rowName = rowChar.ToString();
+
+                <div class="d-flex mb-2 align-items-center">
+                    <div class="fw-bold me-4 text-muted small" style="width: 15px;">@rowName</div>
+
+                    @for (int s = 1; s <= Model.SeatsPerRow; s++)
+                    {
+                        var isBlocked = blockedSeats.Any(b => b.RowName == rowName && b.SeatNumber == s);
+
+                        <div class="seat-box m-1 text-center @(isBlocked ? "bg-danger text-white border-danger" : "border border-info text-info")"
+                             style="width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 0.7rem; line-height: 30px; transition: 0.2s;"
+                             onclick="toggleSeat('@Model.Id', '@rowName', '@s')">
+                            @s
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="mt-5 d-flex justify-content-center gap-4 border-top border-secondary pt-4">
+            <div class="d-flex align-items-center text-white-50 small"><div class="border border-info me-2" style="width:15px; height:15px; border-radius:3px;"></div> Available</div>
+            <div class="d-flex align-items-center text-white-50 small"><div class="bg-danger me-2" style="width:15px; height:15px; border-radius:3px;"></div> Blocked</div>
+        </div>
+    </div>
+
+    <a asp-action="ManageHalls" asp-route-id="@Model.CinemaId" class="btn btn-outline-secondary rounded-pill px-4">
+        <i class="bi bi-arrow-left"></i> Back to Halls
+    </a>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function toggleSeat(hallId, row, seat) {
+            $.post('/Cinema/ToggleBlockSeat', { hallId: hallId, rowName: row, seatNumber: seat }, function() {
+                location.reload();
+            });
+        }
+    </script>
+}

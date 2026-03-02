@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cinema </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+            color: var(--bs-body-color);
+        }
+
+        /* --- THE "BLACK RECTANGLE" FIX --- */
+        /* This forces the bg-light and bg-body-tertiary to become Pitch Black in Dark Mode */
+        [data-bs-theme="dark"] .bg-light,
+        [data-bs-theme="dark"] .bg-body-tertiary,
+        [data-bs-theme="dark"] .card {
+            background-color: #000000 !important;
+            border: 1px solid #222 !important;
+            color: #ffffff !important;
+        }
+
+        /* FIX: Forces all text to be readable and adds a slight glow to primary titles */
+        [data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2, [data-bs-theme="dark"] h3,
+        [data-bs-theme="dark"] h4, [data-bs-theme="dark"] h5, [data-bs-theme="dark"] h6,
+        [data-bs-theme="dark"] p, [data-bs-theme="dark"] span, [data-bs-theme="dark"] td {
+            color: #f8f9fa !important;
+        }
+
+        [data-bs-theme="dark"] .text-primary {
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+        }
+
+        /* --- GLASS NAVBAR STYLING --- */
+        .navbar {
+            transition: all 0.4s ease-in-out;
+            padding: 20px 0;
+            z-index: 1050;
+        }
+
+        .navbar-transparent {
+            background-color: transparent !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0) !important;
+            box-shadow: none !important;
+        }
+
+        .navbar-scrolled {
+            padding: 10px 0;
+            background: rgba(15, 15, 15, 0.8) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-bs-theme="light"] .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.8) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .btn-admin-nav {
+            border-width: 2px;
+            transition: all 0.3s ease;
+        }
+
+        [data-bs-theme="dark"] .btn-admin-nav {
+            color: #0dcaf0 !important;
+            border-color: #0dcaf0 !important;
+        }
+
+            [data-bs-theme="dark"] .btn-admin-nav:hover {
+                background-color: #0dcaf0 !important;
+                color: #000 !important;
+            }
+
+
+        /* Custom class for links that need to change based on navbar state */
+        .nav-link-custom {
+            color: rgba(255, 255, 255, 0.85) !important; /* Default white for transparent/dark navbar */
+            transition: color 0.3s ease;
+        }
+
+        /* When the navbar is light (scrolled in light mode), make text dark */
+        .navbar-light .nav-link-custom {
+            color: rgba(0, 0, 0, 0.7) !important;
+        }
+
+        /* Hover effects */
+        .nav-link-custom:hover {
+            color: #fff !important;
+        }
+
+        .navbar-light .nav-link-custom:hover {
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Disable right-click context menu
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // Disable keyboard shortcuts for copying
+        document.onkeydown = function(e) {
+            if (e.ctrlKey &&
+                (e.keyCode === 67 || // C
+                 e.keyCode === 86 || // V
+                 e.keyCode === 85 || // U (View Source)
+                 e.keyCode === 73)) { // I (Inspect)
+                return false;
+            }
+        };
+    </script>
+    <header>
+        <nav id="mainNavbar" class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark fixed-top navbar-transparent">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="StoreFront">
+                    <i class="bi bi-film text-primary"></i> Cinema CMS
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" asp-area="" asp-controller="Home" asp-action="StoreFront">Public Site</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item theme-switch-wrapper">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="themeToggle" style="cursor: pointer;">
+                                <label class="form-check-label nav-link-custom ms-1" for="themeToggle">
+                                    <i id="themeIcon" class="bi bi-sun-fill"></i>
+                                </label>
+                            </div>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-info btn-sm btn-admin-nav px-3 ms-2 fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-speedometer2"></i> Admin Dashboard
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid p-0">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-body-tertiary">
+        <div class="container text-center py-4">
+            &copy; 2026 - Cinema CMS - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const navbar = document.getElementById('mainNavbar');
+
+        const updateIcon = (isDark) => {
+            themeIcon.className = isDark ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+            if (isDark) {
+                navbar.classList.add('navbar-dark');
+                navbar.classList.remove('navbar-light');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-bs-theme', savedTheme);
+        themeToggle.checked = (savedTheme === 'dark');
+        updateIcon(savedTheme === 'dark');
+
+        themeToggle.addEventListener('change', () => {
+            const isDark = themeToggle.checked;
+            const newTheme = isDark ? 'dark' : 'light';
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(isDark);
+            window.dispatchEvent(new Event('scroll'));
+        });
+
+        window.addEventListener('scroll', function () {
+            const isDarkTheme = htmlElement.getAttribute('data-bs-theme') === 'dark';
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+                navbar.classList.remove('navbar-transparent');
+
+                if(!isDarkTheme) {
+                    navbar.classList.remove('navbar-dark');
+                    navbar.classList.add('navbar-light');
+                } else {
+                    navbar.classList.add('navbar-dark');
+                    navbar.classList.remove('navbar-light');
+                }
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+                navbar.classList.add('navbar-transparent');
+                navbar.classList.remove('navbar-light');
+                navbar.classList.add('navbar-dark');
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

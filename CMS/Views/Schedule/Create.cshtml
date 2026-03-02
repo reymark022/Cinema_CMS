@@ -1,0 +1,49 @@
+﻿@model CMS.Models.MovieSchedule
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">Create Movie Schedule</h2>
+
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+        <form asp-action="Create">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Select Movie</label>
+                    <select asp-for="MovieId" class="form-select" asp-items="ViewBag.Movies">
+                        <option value="">-- Choose Movie --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Select Cinema & Hall</label>
+                    <select asp-for="HallId" class="form-select">
+                        <option value="">-- Choose Hall --</option>
+                        @foreach (var hall in ViewBag.Halls)
+                        {
+                            <option value="@hall.Id">@hall.DisplayText</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Date & Time</label>
+                    <input asp-for="ShowTime" class="form-control" type="datetime-local" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Ticket Price</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input asp-for="TicketPrice" class="form-control" type="number" step="0.01" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary rounded-pill px-5">Save Schedule</button>
+                <a asp-action="Index" class="btn btn-light rounded-pill ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
